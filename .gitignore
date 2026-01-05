@@ -10,6 +10,12 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
+# OS files
+.DS_Store
+
+# IDE
+.vscode/
+
 # Package Files #
 *.jar
 *.war

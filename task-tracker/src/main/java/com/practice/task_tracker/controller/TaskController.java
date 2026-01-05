@@ -1,0 +1,48 @@
+package com.practice.task_tracker.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.practice.task_tracker.model.Task;
+import com.practice.task_tracker.service.TaskService;
+
+@RestController
+@RequestMapping("/tasks")
+public class TaskController {
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    @GetMapping("/tasks")
+    public ResponseEntity<List<Task>> getAllTasks() {
+        return new ResponseEntity<>(taskService.getTasks(), HttpStatus.OK);
+    }
+
+    @PostMapping("/task")
+    public ResponseEntity<HttpStatus> createTask(@RequestBody Task task){
+        taskService.createNewTask(task);
+        return new ResponseEntity<>(HttpStatus.CREATED);
+    }
+
+    @GetMapping("/task/{id}")
+    public ResponseEntity<Task> getTaskById(@PathVariable Long id){
+        return new ResponseEntity<>(taskService.getTask(id), HttpStatus.OK);
+    }
+
+    @DeleteMapping("/task/{id}")
+    public ResponseEntity<HttpStatus> deleteTaskById(@PathVariable Long id){
+        taskService.deleteTask(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+}
