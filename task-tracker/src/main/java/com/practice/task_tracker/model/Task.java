@@ -1,5 +1,10 @@
 package com.practice.task_tracker.model;
 
+import java.time.LocalDateTime;
+
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -21,10 +26,12 @@ public class Task {
     private String title;
     @Column
     private String description;
-    @Column
-    private String createdAt;
-    @Column
-    private String updatedAt;
+    @CreatedDate
+    @Column(nullable=false, updatable=false)
+    private LocalDateTime createdAt;
+    @LastModifiedDate
+    @Column(nullable=false)
+    private LocalDateTime updatedAt;
     @Enumerated(EnumType.STRING)
     @Column
     private Status status;

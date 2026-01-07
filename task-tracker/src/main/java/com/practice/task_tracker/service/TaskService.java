@@ -1,7 +1,6 @@
 package com.practice.task_tracker.service;
-
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +14,8 @@ public class TaskService {
     public TaskService(TaskRepo taskRepo){
         this.taskRepo = taskRepo;
     }
-    public List<Task> getTasks() {
-        return taskRepo.findAll();
+    public Page<Task> getTasks(Pageable pageable) {
+        return taskRepo.findAll(pageable);
     }
     public HttpStatus createNewTask(Task task){
         if (task == null) {
