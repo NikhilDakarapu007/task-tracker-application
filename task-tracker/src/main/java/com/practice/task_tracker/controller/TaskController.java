@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.practice.task_tracker.dto.TaskRequestDTO;
+import com.practice.task_tracker.dto.TaskResponseDTO;
 import com.practice.task_tracker.model.Task;
 import com.practice.task_tracker.service.TaskService;
 
@@ -30,13 +32,13 @@ public class TaskController {
     }
 
     @PostMapping("/task")
-    public ResponseEntity<HttpStatus> createTask(@RequestBody Task task){
+    public ResponseEntity<HttpStatus> createTask(@RequestBody TaskRequestDTO task){
         taskService.createNewTask(task);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @GetMapping("/task/{id}")
-    public ResponseEntity<Task> getTaskById(@PathVariable Long id){
+    public ResponseEntity<TaskResponseDTO> getTaskById(@PathVariable Long id){
         return new ResponseEntity<>(taskService.getTask(id), HttpStatus.OK);
     }
 
