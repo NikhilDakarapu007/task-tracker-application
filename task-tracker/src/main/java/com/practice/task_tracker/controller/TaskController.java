@@ -26,7 +26,7 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    @GetMapping("/tasks")
+    @GetMapping("/Alltasks")
     public Page<Task> getAllTasks(Pageable pageable) {
         return taskService.getTasks(pageable);
     }
@@ -42,7 +42,7 @@ public class TaskController {
         return new ResponseEntity<>(taskService.getTask(id), HttpStatus.OK);
     }
 
-    @DeleteMapping("/task/{id}")
+    @DeleteMapping("/deleteTask/{id}")
     public ResponseEntity<HttpStatus> deleteTaskById(@PathVariable Long id){
         taskService.deleteTask(id);
         return new ResponseEntity<>(HttpStatus.OK);
